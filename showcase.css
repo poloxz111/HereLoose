@@ -1,0 +1,29 @@
+.showcase-arrangement {
+  position: absolute; inset: 16% 5% 8%; z-index: 1;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4%; align-items: center;
+}
+.showcase-upcoming .showcase-arrangement {
+  inset: 13% 5% 6%; grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 3%;
+}
+.showcase-arrangement .showcase-item {
+  position: relative; inset: auto; width: 100%; height: 100%; min-height: 0;
+  display: grid; place-items: center; transform: rotate(-7deg);
+  animation: collection-bob 6s ease-in-out infinite;
+}
+.showcase-arrangement .showcase-item:nth-child(3n + 2) { transform: rotate(7deg); animation-delay: -2s; }
+.showcase-arrangement .showcase-item:nth-child(3n) { transform: rotate(-3deg); animation-delay: -4s; }
+.hero-visual .showcase-arrangement .showcase-item img {
+  width: 100%; height: 100%; min-height: 0; object-fit: contain;
+  filter: drop-shadow(0 7px 5px rgba(47,34,22,.19));
+}
+.showcase-arrangement .showcase-item:hover,
+.showcase-arrangement .showcase-item:focus-visible { z-index: 2; transform: rotate(0) scale(1.08); }
+@keyframes collection-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-arrangement .showcase-item { animation: none; }
+}
